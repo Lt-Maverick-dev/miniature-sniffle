@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Chat Application</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Connection Status Bar -->
+        <div id="status-bar" class="status-bar">
+            <div class="status-indicator">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="login-screen" class="login-screen">
+            <div class="login-box">
+                <h1>Join Chat</h1>
+                <div class="input-group">
+                    <label for="username-input">Choose a username:</label>
+                    <input type="text" id="username-input" placeholder="Enter your username" maxlength="20">
+                </div>
+                <button id="join-btn" class="join-btn">Join Chat</button>
+            </div>
+        </div>
+
+        <!-- Chat Interface -->
+        <div id="chat-interface" class="chat-interface" style="display: none;">
+            <!-- Sidebar with User List -->
+            <div class="sidebar">
+                <div class="user-info">
+                    <h3>Active Users</h3>
+                    <div id="user-count" class="user-count">0 online</div>
+                </div>
+                <div id="user-list" class="user-list">
+                    <!-- Users will be populated here -->
+                </div>
+            </div>
+
+            <!-- Main Chat Area -->
+            <div class="main-chat">
+                <div class="chat-header">
+                    <h2>Real-Time Chat</h2>
+                    <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                        <span id="typing-text"></span>
+                    </div>
+                </div>
+                
+                <div id="messages" class="messages">
+                    <!-- Messages will be populated here -->
+                </div>
+                
+                <div class="input-area">
+                    <input type="text" id="message-input" placeholder="Type a message..." disabled>
+                    <button id="send-btn" class="send-btn" disabled>Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
